@@ -1,0 +1,153 @@
+/* Colours come from the app icon (design/icon/full.svg in the app repo). */
+:root {
+  --deep: #0a6670;
+  --teal: #2bc4b8;
+  --bg: #f4f8f8;
+  --surface: #fff;
+  --ink: #0d2427;
+  --ink-soft: #4a6266;
+  --line: #e0eaeb;
+  --link: var(--deep);
+  --shadow: 0 10px 30px rgba(10, 102, 112, 0.14);
+  --max-width: 1040px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #071a1d;
+    --surface: #0f272b;
+    --ink: #ecf6f6;
+    --ink-soft: #a3bcbf;
+    --line: #1d3a3e;
+    --link: var(--teal);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  /* Apple-only app: the system font is SF on every device that can run it. */
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0 0 12px;
+}
+
+.lead {
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  max-width: 56ch;
+  margin: 0 0 40px;
+}
+
+section { padding: 80px 0; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--teal), var(--deep));
+  color: #fff;
+  text-align: center;
+  padding: 72px 0 64px;
+}
+
+.hero .logo {
+  width: 152px;
+  height: 152px;
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 3.75rem);
+  font-weight: 800;
+  margin: 12px 0 8px;
+}
+
+.hero .tagline {
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  max-width: 34ch;
+  margin: 32px auto;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: balance;
+}
+
+.badge img { height: 52px; margin: 0 auto; }
+
+.platforms {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Small page heroes (support, privacy) */
+.hero.small { padding: 48px 0 40px; }
+.hero.small .logo { width: 88px; height: 88px; }
+.hero.small h1 { font-size: 2.25rem; }
+.hero.small .tagline { margin-bottom: 0; }
+
+.shot { border-radius: 20px; box-shadow: var(--shadow); }
+
+.note { color: var(--ink-soft); margin: 40px 0 0; }
+
+/* Cards (support, privacy) */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+}
+
+.card h2 { font-size: 1.35rem; margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card ul, .card ol { padding-left: 20px; }
+.card li + li { margin-top: 8px; }
+.card .updated { color: var(--ink-soft); }
+
+.email { font-weight: 600; font-size: 1.1rem; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 24px 56px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+footer p { margin: 4px 0; }
+footer a { color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  section { padding: 56px 0; }
+}
+
+/* Coming-soon page: the hero fills the screen above the footer. */
+body.soon { min-height: 100vh; display: flex; flex-direction: column; }
+body.soon .hero { flex: 1; display: grid; place-items: center; }
+body.soon .tagline { margin-bottom: 0; }
